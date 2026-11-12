@@ -1,0 +1,44 @@
+# 1. Secrets & Environment Variables
+.env
+.env*.local
+*.pem
+*.key
+!.env.example
+
+# 2. Dependencies & Package Managers
+node_modules/
+.pnp
+.pnp.js
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# 3. Next.js / Frontend Build Outputs
+.next/
+out/
+build/
+dist/
+.vercel
+*.tsbuildinfo
+next-env.d.ts
+
+# 4. # Smart contract build caches & artifacts (Store tracked ABIs in abi/)
+cache/
+artifacts/
+typechain-types/
+coverage/
+coverage.json
+broadcast/
+.remix/
+.deps/
+.states/
+
+# 5. OS & IDE Files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.idea/
+.vscode/*
+!.vscode/extensions.json
