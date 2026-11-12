@@ -1,0 +1,11 @@
+{
+  "extends": "../tsconfig.json",
+  "compilerOptions": {
+    "noEmit": false,
+    "incremental": false,
+    "rewriteRelativeImportExtensions": true,
+    "rootDir": "../src",
+    "outDir": "../.test-build"
+  },
+  "include": ["../src/lib/logbook-rules.ts", "../src/lib/content-integrity.ts", "../src/lib/read-api.ts", "../src/lib/read-service.ts", "../src/lib/read-chain.ts", "../src/lib/write-plan.ts", "../src/lib/write-api.ts", "../src/lib/write-gateway.ts", "../src/lib/transaction-controller.ts", "../src/lib/transaction-journal.ts"]
+}
