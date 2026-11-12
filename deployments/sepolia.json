@@ -1,0 +1,6 @@
+{
+  "network": "sepolia",
+  "chainId": 11155111,
+  "contractName": "BimbinganChain",
+  "address": "0x1fA71D70C8AC40C87CaFba6D0eba4C8E3eAf55B1"
+}
