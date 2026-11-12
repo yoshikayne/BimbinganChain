@@ -48,9 +48,10 @@ contract BimbinganAccessTest {
     }
 
     function testRevertUnauthorizedAdminCall() public {
-        BimbinganAccess restricted = new BimbinganAccess(OTHER_ADMIN);
+        access.grantRole(access.DEFAULT_ADMIN_ROLE(), OTHER_ADMIN);
+        access.renounceRole(access.DEFAULT_ADMIN_ROLE(), address(this));
 
-        try restricted.assignSupervisor(STUDENT, SUPERVISOR) {
+        try access.assignSupervisor(STUDENT, SUPERVISOR) {
             Assert.ok(false, "Non-admin should not be able to assign supervisor");
         } catch {
             Assert.ok(true, "Correctly blocked non-admin caller");
