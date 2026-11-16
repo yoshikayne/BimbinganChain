@@ -155,3 +155,15 @@ summary { cursor: pointer; font-size: 13px; padding: 8px 0; }
 .confirmation-feedback { max-height: 240px; overflow-y: auto; background: #edf2fa; padding: 16px; border-radius: 6px; margin-top: 16px; }
 @media (max-width: 760px) { .student-card .button { margin-left: 72px; } .student-card > div { flex-basis: calc(100% - 72px); } }
 @media (max-width: 560px) { .supervisor-overview { grid-template-columns: 1fr; } }
+
+/* Part 4: wallet connection, roles, admin, viewer */
+.connect-controls { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 10px; }
+.connect-controls .form-error { flex-basis: 100%; text-align: right; }
+.role-chips { display: inline-flex; flex-wrap: wrap; gap: 6px; font-size: 12px; }
+.role-chip { border: 1px solid #b6c4d7; background: var(--blue-tint); color: var(--navy); border-radius: 20px; padding: 3px 10px; font-weight: 600; }
+.role-chip-none { background: transparent; color: var(--muted); font-weight: 400; }
+.gate { display: grid; gap: 20px; justify-items: start; }
+.admin-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px; margin-top: 28px; align-items: start; }
+.admin-grid h2 { font-size: 20px; margin-bottom: 14px; }
+.admin-grid .field-help { margin-bottom: 14px; }
+@media (max-width: 760px) { .connect-controls { justify-content: flex-start; } .connect-controls .form-error { text-align: left; } }

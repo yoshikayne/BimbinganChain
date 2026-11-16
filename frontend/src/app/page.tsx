@@ -1,7 +1,9 @@
+import { RoleRedirect } from "@/components/auth/role-redirect";
 import { ButtonLink } from "@/components/ui/button";
 
 export default function Home() {
   return <>
+    <RoleRedirect />
     <section className="welcome">
       <p className="eyebrow">CATAT PROSES. LIHAT KEMAJUAN.</p>
       <h1>Setiap bimbingan,<br /><span>satu langkah ke depan.</span></h1>

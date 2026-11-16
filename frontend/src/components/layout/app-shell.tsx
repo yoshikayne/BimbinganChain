@@ -3,9 +3,12 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
-import { useReadIntegration } from "@/providers/read-integration-provider";
+import { ConnectControls } from "@/components/auth/connect-controls";
+import { ROLE_HOME, ROLE_LABELS, ROLE_NAMES } from "@/lib/roles";
+import { useAuth } from "@/providers/auth-provider";
+import { useRoles } from "@/providers/role-provider";
 
-const navigation = [
+const preview = [
   { href: "/", label: "Mulai" },
   { href: "/mahasiswa", label: "Mahasiswa" },
   { href: "/dosen", label: "Dosen pembimbing" },
@@ -13,7 +16,12 @@ const navigation = [
 
 export function AppShell({ children, demo }: { children: ReactNode; demo: boolean }) {
   const pathname = usePathname();
-  const { wallet } = useReadIntegration();
+  const { status } = useAuth();
+  const { roles, ready } = useRoles();
+  // After login the menu follows the on-chain roles; before login (or in demo) both previews stay visible.
+  const navigation = !demo && status === "signed-in" && ready
+    ? [{ href: "/", label: "Mulai" }, ...ROLE_NAMES.filter((role) => roles[role]).map((role) => ({ href: ROLE_HOME[role], label: ROLE_LABELS[role] }))]
+    : demo ? [...preview, { href: "/admin", label: "Admin" }, { href: "/viewer", label: "Viewer" }] : preview;
   return <div className="app-shell">
     <a className="skip-link" href="#main-content">Lewati ke konten</a>
     <aside className="sidebar">
@@ -30,7 +38,7 @@ export function AppShell({ children, demo }: { children: ReactNode; demo: boolea
       <div className="sidebar-note"><span className="network-dot" />Sepolia Testnet<p>Catatan terhubung.<br />Bimbingan lebih terarah.</p></div>
     </aside>
     <div className="workspace">
-      <header className="topbar"><span>Workspace / <strong>Bimbingan</strong></span><span className="connection-label">{wallet?.account ? `${wallet.account.slice(0, 6)}…${wallet.account.slice(-4)}` : "Wallet belum terhubung"}</span></header>
+      <header className="topbar"><span>Workspace / <strong>Bimbingan</strong></span><ConnectControls /></header>
       <div className="environment-note" role="note"><span className="demo-tag">{demo ? "DEMO LOKAL" : "DATA ASLI · SEPOLIA"}</span>{demo ? "Data contoh untuk pengembangan UI. Belum terhubung ke wallet, API, atau blockchain." : "Integrasi memerlukan provider wallet, sesi, RPC, dan API asli. Setiap transaksi meminta persetujuan wallet; data demo dinonaktifkan."}</div>
       <main id="main-content" tabIndex={-1}>{children}</main>
       <footer>BimbinganChain <span>Logbook akademik · Sepolia</span></footer>
