@@ -35,7 +35,6 @@ Klik **Hubungkan wallet**, pilih jaringan **Ethereum Sepolia**, lalu klik **Masu
 | --- | --- |
 | Mahasiswa | Buka Mahasiswa → buat logbook → isi judul, tanggal, dan catatan → tinjau → konfirmasi di wallet. Buka Detail untuk melihat status, mengedit, atau soft-delete jika tersedia. |
 | Dosen pembimbing | Buka Dosen pembimbing → pilih mahasiswa → buka logbook → isi feedback → setujui atau tolak → konfirmasi di wallet. Feedback wajib untuk penolakan. |
-| Admin | Buka Admin untuk memberikan/mencabut role dan menghubungkan mahasiswa ke dosen. Setiap perubahan memerlukan konfirmasi wallet. |
 | Viewer | Buka Viewer untuk melihat ringkasan logbook on-chain tanpa mengubah data. |
 
 Logbook Pending dapat diedit atau soft-delete. Logbook Rejected dapat diperbaiki dan dikirim ulang. Logbook Approved tidak dapat diedit atau dihapus. Judul dikunci setelah pembuatan. Progres dihitung dari logbook Approved dibanding seluruh logbook aktif.
